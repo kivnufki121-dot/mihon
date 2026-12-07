@@ -59,11 +59,14 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -299,6 +302,14 @@ class ReaderViewModel(
     }
 
     private var incognitoMode: Boolean = false
+
+    /** Preserve session-level privacy and observe global and extension-specific changes. */
+    internal fun panelixTranslationIncognito(sourceId: Long?): Flow<Boolean> = if (incognitoMode || sourceId == null) {
+        flowOf(true)
+    } else {
+        getIncognitoState.subscribe(sourceId).catch { emit(true) }
+    }
+
     private val downloadAheadAmount = downloadPreferences.autoDownloadWhileReading.get()
 
     init {

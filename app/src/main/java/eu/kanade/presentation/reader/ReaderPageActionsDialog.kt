@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -36,12 +37,19 @@ fun ReaderPageActionsDialog(
     onShare: (Boolean) -> Unit,
     onSave: () -> Unit,
     translationStream: (() -> InputStream)? = null,
+    translationIncognito: Boolean = true,
 ) {
     var showSetCoverDialog by remember { mutableStateOf(false) }
 
     var showTranslation by remember { mutableStateOf(false) }
     if (showTranslation && translationStream != null) {
-        PanelixTranslationDialog(stream = translationStream, onDismiss = onDismissRequest)
+        key(translationStream, translationIncognito) {
+            PanelixTranslationDialog(
+                stream = translationStream,
+                incognito = translationIncognito,
+                onDismiss = onDismissRequest,
+            )
+        }
         return
     }
 

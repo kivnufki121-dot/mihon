@@ -15,6 +15,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +34,7 @@ import java.io.InputStream
 @Composable
 internal fun PanelixTranslationDialog(
     stream: () -> InputStream,
+    incognito: Boolean,
     onDismiss: () -> Unit,
 ) {
     var source by remember { mutableStateOf(PanelixSourceLanguage.JAPANESE) }
@@ -42,6 +44,19 @@ internal fun PanelixTranslationDialog(
     var failed by remember { mutableStateOf(false) }
     var showPreview by remember(result) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val cache = remember(stream, incognito) {
+        if (incognito) {
+            null
+        } else {
+            PanelixTranslationCache<PanelixTranslation> { output ->
+                1L + output.original.length + output.translated.length +
+                    output.regions.sumOf { 64L + it.original.length + it.translated.length }
+            }
+        }
+    }
+    DisposableEffect(cache) {
+        onDispose { cache?.clear() }
+    }
     val sources = listOf(
         PanelixSourceLanguage.JAPANESE to R.string.panelix_lang_ja,
         PanelixSourceLanguage.KOREAN to R.string.panelix_lang_ko,
@@ -133,18 +148,29 @@ internal fun PanelixTranslationDialog(
             TextButton(
                 enabled = !loading,
                 onClick = {
-                    loading = true
+                    val requestedSource = source
+                    val requestedTarget = target
+                    val cached = cache?.get(requestedSource.code, requestedTarget)
                     failed = false
-                    result = null
-                    scope.launch {
-                        try {
-                            result = translatePanelixPage(stream, source, target)
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (_: Exception) {
-                            failed = true
-                        } finally {
-                            loading = false
+                    if (cached != null) {
+                        result = cached
+                    } else {
+                        loading = true
+                        result = null
+                        scope.launch {
+                            try {
+                                val output = translatePanelixPage(stream, requestedSource, requestedTarget)
+                                if (output.original.isNotBlank()) {
+                                    cache?.put(requestedSource.code, requestedTarget, output)
+                                }
+                                result = output
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (_: Exception) {
+                                failed = true
+                            } finally {
+                                loading = false
+                            }
                         }
                     }
                 },

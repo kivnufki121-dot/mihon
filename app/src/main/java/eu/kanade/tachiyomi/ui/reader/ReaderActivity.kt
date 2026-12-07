@@ -346,6 +346,10 @@ class ReaderActivity : BaseActivity() {
                     )
                 }
                 is ReaderViewModel.Dialog.PageActions -> {
+                    val sourceId = state.manga?.source
+                    val translationIncognito by remember(sourceId) {
+                        viewModel.panelixTranslationIncognito(sourceId)
+                    }.collectAsState(initial = true)
                     ReaderPageActionsDialog(
                         onDismissRequest = onDismissRequest,
                         onSetAsCover = viewModel::setAsCover,
@@ -353,6 +357,7 @@ class ReaderActivity : BaseActivity() {
                         onSave = viewModel::saveImage,
                         translationStream = (state.dialog as? ReaderViewModel.Dialog.PageActions)
                             ?.page?.takeIf { it.status == Page.State.Ready }?.stream,
+                        translationIncognito = translationIncognito,
                     )
                 }
                 null -> {}
