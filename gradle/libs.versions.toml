@@ -79,6 +79,11 @@ webgpuviewer = "60"
 xmlutil = "1.0.2"
 
 [libraries]
+mlkit-text-latin = { module = "com.google.mlkit:text-recognition", version = "16.0.1" }
+mlkit-text-japanese = { module = "com.google.mlkit:text-recognition-japanese", version = "16.0.1" }
+mlkit-text-korean = { module = "com.google.mlkit:text-recognition-korean", version = "16.0.1" }
+mlkit-text-chinese = { module = "com.google.mlkit:text-recognition-chinese", version = "16.0.1" }
+mlkit-translate = { module = "com.google.mlkit:translate", version = "17.0.3" }
 aboutLibraries-compose = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutLibraries" }
 android-desugar = { module = "com.android.tools:desugar_jdk_libs", version.ref = "android-desugar" }
 android-gradle = { module = "com.android.tools.build:gradle", version.ref = "android-gradle" }
