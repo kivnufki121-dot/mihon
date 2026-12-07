@@ -9,7 +9,7 @@ on:
       - 'i18n/**'
       - '.github/workflows/panelix-preview.yml'
   push:
-    branches: ['feature/panelix-foundation', 'feature/panelix-0.2', 'feature/panelix-0.3', main]
+    branches: ['feature/panelix-foundation', 'feature/panelix-0.2', 'feature/panelix-0.3', 'feature/panelix-0.4', main]
 permissions:
   contents: read
 concurrency:
