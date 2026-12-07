@@ -24,7 +24,7 @@
     <string name="panelix_translate_source">Original language</string>
     <string name="panelix_translate_target">Translate to</string>
     <string name="panelix_translate_loading">Recognizing text or downloading models…</string>
-    <string name="panelix_translate_error">Translation failed. Check Wi-Fi, page format or image size. Very tall pages are not yet supported.</string>
+    <string name="panelix_translate_error">Translation failed. Check Wi-Fi, page format or image size. Some formats and exceptionally large pages are unsupported.</string>
     <string name="panelix_translate_empty">No text recognized. Try another source language.</string>
     <string name="panelix_translate_result">Translation</string>
     <string name="panelix_translate_original">Original text</string>

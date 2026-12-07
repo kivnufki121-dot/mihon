@@ -24,7 +24,7 @@
     <string name="panelix_translate_source">Язык оригинала</string>
     <string name="panelix_translate_target">Перевести на</string>
     <string name="panelix_translate_loading">Распознавание текста или загрузка моделей…</string>
-    <string name="panelix_translate_error">Не удалось перевести. Проверь Wi-Fi, формат или размер изображения. Очень длинные страницы пока не поддерживаются.</string>
+    <string name="panelix_translate_error">Не удалось перевести. Проверь Wi-Fi, формат или размер изображения. Некоторые форматы и слишком большие страницы не поддерживаются.</string>
     <string name="panelix_translate_empty">Текст не распознан. Попробуй другой язык оригинала.</string>
     <string name="panelix_translate_result">Перевод</string>
     <string name="panelix_translate_original">Оригинальный текст</string>
