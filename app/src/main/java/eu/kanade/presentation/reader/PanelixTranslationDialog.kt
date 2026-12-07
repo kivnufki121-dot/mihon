@@ -40,6 +40,7 @@ internal fun PanelixTranslationDialog(
     var result by remember { mutableStateOf<PanelixTranslation?>(null) }
     var loading by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
+    var showPreview by remember(result) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val sources = listOf(
         PanelixSourceLanguage.JAPANESE to R.string.panelix_lang_ja,
@@ -98,6 +99,22 @@ internal fun PanelixTranslationDialog(
                     if (output.original.isBlank()) {
                         Text(stringResource(R.string.panelix_translate_empty))
                     } else {
+                        if (output.regions.isNotEmpty()) {
+                            TextButton(onClick = { showPreview = !showPreview }) {
+                                Text(
+                                    stringResource(
+                                        if (showPreview) {
+                                            R.string.panelix_overlay_hide_preview
+                                        } else {
+                                            R.string.panelix_overlay_preview
+                                        },
+                                    ),
+                                )
+                            }
+                            if (showPreview) {
+                                PanelixOverlayPreview(stream, output)
+                            }
+                        }
                         Text(
                             stringResource(R.string.panelix_translate_result),
                             style = MaterialTheme.typography.titleSmall,

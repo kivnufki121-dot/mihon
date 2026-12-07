@@ -34,4 +34,13 @@
     <string name="panelix_lang_en">Английский</string>
     <string name="panelix_lang_ru">Русский</string>
     <string name="panelix_lang_uk">Украинский</string>
+    <string name="panelix_overlay_show_original">Показать оригинал</string>
+    <string name="panelix_overlay_show_translation">Показать перевод</string>
+    <string name="panelix_overlay_font_size">Размер шрифта</string>
+    <string name="panelix_overlay_background_opacity">Непрозрачность фона</string>
+    <string name="panelix_overlay_preview">Предпросмотр перевода</string>
+    <string name="panelix_overlay_hide_preview">Скрыть предпросмотр</string>
+    <string name="panelix_overlay_previous">Назад</string>
+    <string name="panelix_overlay_segment">Сегмент %1$d из %2$d</string>
+    <string name="panelix_overlay_next">Далее</string>
 </resources>
