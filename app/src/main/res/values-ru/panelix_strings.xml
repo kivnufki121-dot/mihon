@@ -14,4 +14,9 @@
     <string name="panelix_see_all">Все</string>
     <string name="panelix_no_chapter">Нет следующей главы</string>
     <string name="panelix_load_error">Не удалось загрузить данные</string>
+    <string name="panelix_reader_position">Страница %1$d из %2$d · %3$d%%</string>
+    <string name="panelix_reader_jump">Перейти к странице</string>
+    <string name="panelix_reader_range">Номер страницы (1–%1$d)</string>
+    <string name="panelix_reader_go">Перейти</string>
+    <string name="panelix_reader_cancel">Отмена</string>
 </resources>

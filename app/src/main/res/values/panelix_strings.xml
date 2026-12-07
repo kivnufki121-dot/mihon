@@ -14,4 +14,9 @@
     <string name="panelix_see_all">See all</string>
     <string name="panelix_no_chapter">No next chapter available</string>
     <string name="panelix_load_error">Could not load content</string>
+    <string name="panelix_reader_position">Page %1$d of %2$d · %3$d%%</string>
+    <string name="panelix_reader_jump">Go to page</string>
+    <string name="panelix_reader_range">Page number (1–%1$d)</string>
+    <string name="panelix_reader_go">Go</string>
+    <string name="panelix_reader_cancel">Cancel</string>
 </resources>

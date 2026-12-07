@@ -28,3 +28,10 @@ Do not publish stable releases or claim successful tests without evidence. No ad
 - Existing five destinations preserved alongside the new Home tab (six total, pending final navigation redesign).
 - No fabricated recommendations or external cover sources; history hidden on home in global incognito mode.
 - 0.2 build and on-device checks pending. Debug runner signing is ephemeral; back up data before any reinstall. Release signing still pending.
+
+## 0.3.0 alpha — reader preview
+- 0.2 build #4 succeeded with tests, SQLDelight migration verification and universal debug APK. Device testing of 0.2 still pending.
+- Added reader page-position indicator, percentage and precise page jump dialog using existing zero-based navigation callback, with bounds checking and tests for invalid input, first/last page and progress.
+- Added EN/RU/UK strings. Kept existing reading modes, viewer, gestures and storage unchanged.
+- 0.3 compilation, automated tests and device verification pending. Debug signing continuity remains a blocker for seamless updates.
+- Next: check CI and correct failures, then audit viewer image input and implement local OCR/translation.

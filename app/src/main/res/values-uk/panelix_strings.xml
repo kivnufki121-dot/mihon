@@ -14,4 +14,9 @@
     <string name="panelix_see_all">Усі</string>
     <string name="panelix_no_chapter">Немає наступного розділу</string>
     <string name="panelix_load_error">Не вдалося завантажити дані</string>
+    <string name="panelix_reader_position">Сторінка %1$d з %2$d · %3$d%%</string>
+    <string name="panelix_reader_jump">Перейти до сторінки</string>
+    <string name="panelix_reader_range">Номер сторінки (1–%1$d)</string>
+    <string name="panelix_reader_go">Перейти</string>
+    <string name="panelix_reader_cancel">Скасувати</string>
 </resources>

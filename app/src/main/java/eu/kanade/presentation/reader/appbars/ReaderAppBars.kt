@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.reader.components.AutoScrollControls
 import eu.kanade.presentation.reader.components.ChapterNavigator
 import eu.kanade.presentation.reader.components.ChapterNavigatorType
+import eu.kanade.presentation.reader.components.PanelixPageJump
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import tachiyomi.presentation.core.components.material.padding
@@ -193,6 +194,18 @@ fun ReaderAppBars(
                         onPageIndexChangeFinished = onPageIndexChangeFinished,
                     )
                 }
+                PanelixPageJump(
+                    currentPage = currentPage,
+                    totalPages = totalPages,
+                    onPageIndexChange = {
+                        onPageIndexChange(it)
+                        onPageIndexChangeFinished()
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(backgroundColor)
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                )
                 ReaderBottomBar(
                     modifier = Modifier
                         .fillMaxWidth()
