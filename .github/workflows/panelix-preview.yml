@@ -1,0 +1,49 @@
+name: PANELIX Preview
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - 'i18n/**'
+      - '.github/workflows/panelix-preview.yml'
+  push:
+    branches: ['feature/panelix-foundation', main]
+permissions:
+  contents: read
+concurrency:
+  group: panelix-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          java-version-file: .github/.java-version
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
+      - name: Unit tests and migration checks
+        run: ./gradlew testDebugUnitTest verifySqlDelightMigration -Pdist=local --stacktrace
+      - name: Assemble debug APKs
+        run: ./gradlew :app:assembleDebug -Pdist=local --stacktrace
+      - name: Prepare universal APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          apk="$(find app/build/outputs/apk/debug -name '*universal*debug.apk' -print -quit)"
+          test -n "$apk"
+          cp "$apk" dist/PANELIX-debug.apk
+          (cd dist && sha256sum PANELIX-debug.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: PANELIX-preview
+          path: dist/
+          if-no-files-found: error
