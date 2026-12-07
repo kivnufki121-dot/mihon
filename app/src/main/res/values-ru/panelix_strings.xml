@@ -19,4 +19,19 @@
     <string name="panelix_reader_range">Номер страницы (1–%1$d)</string>
     <string name="panelix_reader_go">Перейти</string>
     <string name="panelix_reader_cancel">Отмена</string>
+    <string name="panelix_translate">Перевести страницу</string>
+    <string name="panelix_translate_notice">Текст обрабатывается на устройстве. При первом запуске могут загружаться языковые модели по Wi-Fi.</string>
+    <string name="panelix_translate_source">Язык оригинала</string>
+    <string name="panelix_translate_target">Перевести на</string>
+    <string name="panelix_translate_loading">Распознавание текста или загрузка моделей…</string>
+    <string name="panelix_translate_error">Не удалось перевести. Проверь Wi-Fi, формат или размер изображения. Очень длинные страницы пока не поддерживаются.</string>
+    <string name="panelix_translate_empty">Текст не распознан. Попробуй другой язык оригинала.</string>
+    <string name="panelix_translate_result">Перевод</string>
+    <string name="panelix_translate_original">Оригинальный текст</string>
+    <string name="panelix_lang_ja">Японский</string>
+    <string name="panelix_lang_ko">Корейский</string>
+    <string name="panelix_lang_zh">Китайский</string>
+    <string name="panelix_lang_en">Английский</string>
+    <string name="panelix_lang_ru">Русский</string>
+    <string name="panelix_lang_uk">Украинский</string>
 </resources>
