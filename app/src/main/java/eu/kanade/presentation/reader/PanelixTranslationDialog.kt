@@ -43,6 +43,7 @@ internal fun PanelixTranslationDialog(
     var loading by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     var showPreview by remember(result) { mutableStateOf(false) }
+    var showModels by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val cache = remember(stream, incognito) {
         if (incognito) {
@@ -56,6 +57,10 @@ internal fun PanelixTranslationDialog(
     }
     DisposableEffect(cache) {
         onDispose { cache?.clear() }
+    }
+    if (showModels) {
+        PanelixModelDialog(onDismiss = { showModels = false })
+        return
     }
     val sources = listOf(
         PanelixSourceLanguage.JAPANESE to R.string.panelix_lang_ja,
@@ -78,6 +83,9 @@ internal fun PanelixTranslationDialog(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(stringResource(R.string.panelix_translate_notice))
+                TextButton(enabled = !loading, onClick = { showModels = true }) {
+                    Text(stringResource(R.string.panelix_models_title))
+                }
                 Text(stringResource(R.string.panelix_translate_source), style = MaterialTheme.typography.titleSmall)
                 sources.forEach { (language, label) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
