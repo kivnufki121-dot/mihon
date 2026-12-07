@@ -34,7 +34,7 @@ class PanelixAutoTranslationTest {
                 "translated"
             }
             val available = source == target ||
-                (source == "en" || source in models) && (target == "en" || target in models)
+                ((source == "en" || source in models) && (target == "en" || target in models))
             check(result == if (available) PanelixAutoResult.Ready("translated") else PanelixAutoResult.MissingModels)
             check(calls == if (available) 1 else 0)
             check(queries == if (source == target) 0 else 1)
