@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_home">Home</string>
+    <string name="panelix_search">Search</string>
+    <string name="panelix_continue">Continue reading</string>
+    <string name="panelix_welcome">Your comic universe</string>
+    <string name="panelix_welcome_body">Add a comic from your sources or open your library to get started.</string>
+    <string name="panelix_catalog">Catalog</string>
+    <string name="panelix_library">Library</string>
+    <string name="panelix_chapter">Chapter %1$s</string>
+    <string name="panelix_updates">Updates</string>
+    <string name="panelix_downloads">Downloads</string>
+    <string name="panelix_history">History</string>
+    <string name="panelix_see_all">See all</string>
+    <string name="panelix_no_chapter">No next chapter available</string>
+    <string name="panelix_load_error">Could not load content</string>
+</resources>
