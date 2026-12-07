@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_auto_title">Автоматичний переклад</string>
+    <string name="panelix_auto_page">Автопереклад · Сторінка %1$d</string>
+    <string name="panelix_auto_enable">Увімкнути автопереклад</string>
+    <string name="panelix_auto_disable">Вимкнути автопереклад</string>
+    <string name="panelix_auto_stop">Стоп</string>
+    <string name="panelix_auto_from">З</string>
+    <string name="panelix_auto_to">На</string>
+    <string name="panelix_auto_private">Автопереклад вимкнено в режимі інкогніто.</string>
+    <string name="panelix_auto_notice">Закрий меню читача, щоб перекласти поточну сторінку. Використовуються лише завантажені моделі. Під час автопрокручування переклад призупиняється.</string>
+    <string name="panelix_auto_waiting">Очікування готової сторінки…</string>
+    <string name="panelix_auto_working">Розпізнавання та переклад…</string>
+    <string name="panelix_auto_missing">Бракує мовних моделей. Відкрий дії сторінки → Перекласти сторінку → Мовні моделі.</string>
+    <string name="panelix_auto_failed">Не вдалося перекласти сторінку. Спробуй ручний переклад.</string>
+</resources>

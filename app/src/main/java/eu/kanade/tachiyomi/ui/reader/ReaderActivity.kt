@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.AlertDialog
@@ -64,6 +65,7 @@ import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -71,6 +73,9 @@ import dev.zacsweers.metro.Inject
 import eu.kanade.domain.base.BasePreferences
 import eu.kanade.presentation.reader.DisplayRefreshHost
 import eu.kanade.presentation.reader.OrientationSelectDialog
+import eu.kanade.presentation.reader.PanelixAutoTranslationControls
+import eu.kanade.presentation.reader.PanelixAutoTranslationPanel
+import eu.kanade.presentation.reader.PanelixSourceLanguage
 import eu.kanade.presentation.reader.ReaderContentOverlay
 import eu.kanade.presentation.reader.ReaderNavigationOverlay
 import eu.kanade.presentation.reader.ReaderNavigationOverlayState
@@ -90,6 +95,7 @@ import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.AddToLibraryFirst
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Error
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Success
+import eu.kanade.tachiyomi.ui.reader.model.InsertPage
 import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
@@ -169,6 +175,7 @@ class ReaderActivity : BaseActivity() {
      * Viewer used to display the pages (pager, webtoon, ...).
      */
     private val viewerFlow = MutableStateFlow<Viewer?>(null)
+    private val panelixPageFlow = MutableStateFlow<ReaderPage?>(null)
     private val viewer: Viewer? inline get() = viewerFlow.value
 
     var isScrollingThroughPages = false
@@ -207,6 +214,18 @@ class ReaderActivity : BaseActivity() {
 
         setComposeContent {
             val state by viewModel.state.collectAsState()
+            val sourceId = state.manga?.source
+            val translationIncognito by remember(sourceId) {
+                viewModel.panelixTranslationIncognito(sourceId)
+            }.collectAsState(initial = true)
+            val activePage by panelixPageFlow.collectAsState()
+            val lifecycleState by lifecycle.currentStateFlow.collectAsState()
+            var panelixAutoEnabled by remember { mutableStateOf(false) }
+            var panelixAutoSource by remember { mutableStateOf(PanelixSourceLanguage.JAPANESE) }
+            var panelixAutoTarget by remember { mutableStateOf("ru") }
+            LaunchedEffect(translationIncognito) {
+                if (translationIncognito) panelixAutoEnabled = false
+            }
             val general by settingsViewModel.general.collectAsState()
             val showPageNumber by readerPreferences.showPageNumber.collectAsState()
             val flashOnPageChange by readerPreferences.flashOnPageChange.collectAsState()
@@ -294,7 +313,36 @@ class ReaderActivity : BaseActivity() {
 
                 ReaderNavigationOverlay(state = navigationOverlayState)
 
-                AppBars(state = state)
+                AppBars(
+                    state = state,
+                    panelixAutoControls = {
+                        PanelixAutoTranslationControls(
+                            enabled = panelixAutoEnabled,
+                            incognito = translationIncognito,
+                            source = panelixAutoSource,
+                            target = panelixAutoTarget,
+                            onToggle = { panelixAutoEnabled = !panelixAutoEnabled },
+                            onSource = { panelixAutoSource = it },
+                            onTarget = { panelixAutoTarget = it },
+                        )
+                    },
+                )
+                if (
+                    panelixAutoEnabled && !translationIncognito && !state.menuVisible && state.dialog == null &&
+                    !state.isLoadingAdjacentChapter && !isAutoScrolling &&
+                    lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+                ) {
+                    PanelixAutoTranslationPanel(
+                        page = activePage,
+                        source = panelixAutoSource,
+                        target = panelixAutoTarget,
+                        onStop = { panelixAutoEnabled = false },
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .padding(bottom = 26.dp),
+                    )
+                }
             }
 
             if (state.isLoadingAdjacentChapter) {
@@ -346,10 +394,6 @@ class ReaderActivity : BaseActivity() {
                     )
                 }
                 is ReaderViewModel.Dialog.PageActions -> {
-                    val sourceId = state.manga?.source
-                    val translationIncognito by remember(sourceId) {
-                        viewModel.panelixTranslationIncognito(sourceId)
-                    }.collectAsState(initial = true)
                     ReaderPageActionsDialog(
                         onDismissRequest = onDismissRequest,
                         onSetAsCover = viewModel::setAsCover,
@@ -660,7 +704,10 @@ class ReaderActivity : BaseActivity() {
     }
 
     @Composable
-    fun AppBars(state: ReaderViewModel.State) {
+    fun AppBars(
+        state: ReaderViewModel.State,
+        panelixAutoControls: @Composable () -> Unit = {},
+    ) {
         val isHttpSource = state.source is HttpSource
         val readingMode = ReadingMode.fromPreference(viewModel.getMangaReadingMode())
 
@@ -736,6 +783,7 @@ class ReaderActivity : BaseActivity() {
                 menuToggleToast = toast(if (enabled) MR.strings.on else MR.strings.off)
             },
             onClickSettings = viewModel::openSettingsDialog,
+            panelixAutoControls = panelixAutoControls,
         )
     }
 
@@ -766,6 +814,7 @@ class ReaderActivity : BaseActivity() {
 
         // Destroy previous viewer if there was one
         prevViewer?.destroy()
+        panelixPageFlow.value = null
         viewerFlow.value = newViewer
 
         if (readerPreferences.showReadingMode.get()) {
@@ -890,6 +939,7 @@ class ReaderActivity : BaseActivity() {
      * bottom menu and delegates the change to the presenter.
      */
     fun onPageSelected(page: ReaderPage) {
+        panelixPageFlow.value = page.takeUnless { it is InsertPage }
         viewModel.onPageSelected(page)
     }
 

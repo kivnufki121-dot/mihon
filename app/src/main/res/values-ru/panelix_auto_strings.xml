@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_auto_title">Автоматический перевод</string>
+    <string name="panelix_auto_page">Автоперевод · Страница %1$d</string>
+    <string name="panelix_auto_enable">Включить автоперевод</string>
+    <string name="panelix_auto_disable">Выключить автоперевод</string>
+    <string name="panelix_auto_stop">Стоп</string>
+    <string name="panelix_auto_from">С</string>
+    <string name="panelix_auto_to">На</string>
+    <string name="panelix_auto_private">Автоперевод отключён в режиме инкогнито.</string>
+    <string name="panelix_auto_notice">Закрой меню читалки для перевода текущей страницы. Используются только загруженные модели. При автопрокрутке перевод приостанавливается.</string>
+    <string name="panelix_auto_waiting">Ожидание готовой страницы…</string>
+    <string name="panelix_auto_working">Распознавание и перевод…</string>
+    <string name="panelix_auto_missing">Не хватает языковых моделей. Открой действия страницы → Перевести страницу → Языковые модели.</string>
+    <string name="panelix_auto_failed">Не удалось перевести страницу. Попробуй ручной перевод.</string>
+</resources>

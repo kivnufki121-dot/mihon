@@ -17,6 +17,8 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.InputStream
 
@@ -48,11 +50,24 @@ internal fun panelixImageSampleSize(width: Int, height: Int): Int {
     return sample
 }
 
-@Suppress("DEPRECATION")
+private val panelixTranslationMutex = Mutex()
+
 internal suspend fun translatePanelixPage(
     stream: () -> InputStream,
     source: PanelixSourceLanguage,
     target: String,
+    downloadModels: Boolean = true,
+): PanelixTranslation = panelixTranslationMutex.withLock {
+    currentCoroutineContext().ensureActive()
+    translatePanelixPageInternal(stream, source, target, downloadModels)
+}
+
+@Suppress("DEPRECATION")
+private suspend fun translatePanelixPageInternal(
+    stream: () -> InputStream,
+    source: PanelixSourceLanguage,
+    target: String,
+    downloadModels: Boolean,
 ): PanelixTranslation = withContext(Dispatchers.IO) {
     val recognized = mutableListOf<PanelixTranslatedRegion>()
     var recognizedCharacters = 0
@@ -121,7 +136,9 @@ internal suspend fun translatePanelixPage(
             TranslatorOptions.Builder().setSourceLanguage(source.code).setTargetLanguage(target).build(),
         )
         try {
-            Tasks.await(translator.downloadModelIfNeeded(DownloadConditions.Builder().requireWifi().build()))
+            if (downloadModels) {
+                Tasks.await(translator.downloadModelIfNeeded(DownloadConditions.Builder().requireWifi().build()))
+            }
             val translated = recognized.map { region ->
                 currentCoroutineContext().ensureActive()
                 region.copy(translated = Tasks.await(translator.translate(region.original)))

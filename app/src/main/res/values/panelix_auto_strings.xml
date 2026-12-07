@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_auto_title">Automatic translation</string>
+    <string name="panelix_auto_page">Automatic translation · Page %1$d</string>
+    <string name="panelix_auto_enable">Enable automatic translation</string>
+    <string name="panelix_auto_disable">Disable automatic translation</string>
+    <string name="panelix_auto_stop">Stop</string>
+    <string name="panelix_auto_from">From</string>
+    <string name="panelix_auto_to">To</string>
+    <string name="panelix_auto_private">Automatic translation is disabled in incognito.</string>
+    <string name="panelix_auto_notice">Hide the reader menu to translate the current page. Uses only installed models. Pauses during automatic scrolling.</string>
+    <string name="panelix_auto_waiting">Waiting for a ready page…</string>
+    <string name="panelix_auto_working">Recognizing and translating…</string>
+    <string name="panelix_auto_missing">Required language models are missing. Open page actions → Translate page → Language models.</string>
+    <string name="panelix_auto_failed">Could not translate this page. Try manual translation.</string>
+</resources>
