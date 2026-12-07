@@ -35,3 +35,10 @@ Do not publish stable releases or claim successful tests without evidence. No ad
 - Added EN/RU/UK strings. Kept existing reading modes, viewer, gestures and storage unchanged.
 - 0.3 compilation, automated tests and device verification pending. Debug signing continuity remains a blocker for seamless updates.
 - Next: check CI and correct failures, then audit viewer image input and implement local OCR/translation.
+
+## 0.4.0 alpha — local translation preview
+- 0.3 preview CI #6 succeeded with universal APK, unit tests and migrations. Device tests pending.
+- Introduced local page OCR (English, Japanese, Korean, Chinese) and on-device translation to Russian, English or Ukrainian through bundled ML Kit OCR and downloaded translation models. User explicitly starts translation; first model download requires Wi-Fi. Original image stays unchanged. New dialog displays selectable original and translated text.
+- Bounded bitmap decoding and dimension tests. Extremely tall pages require future tiled recognition; coordinate overlay, context, caching and batch translation remain pending. ML Kit operational telemetry and privacy disclosure need audit before release.
+- Dependency Review returned HTTP 403. Moved review into a separate failing security job, preserving failure visibility and allowing compilation independently. Repository dependency graph/settings or access must be checked by owner; do not merge until review succeeds or equivalent audited security check is established.
+- 0.4 CI and runtime tests pending. No APK claimed.
