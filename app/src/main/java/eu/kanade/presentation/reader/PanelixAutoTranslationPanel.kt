@@ -41,7 +41,7 @@ private fun languageLabel(code: String): Int = when (code) {
 }
 
 @Composable
-private fun PanelixLanguageMenu(
+internal fun PanelixLanguageMenu(
     label: String,
     selected: String,
     options: List<String>,

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_chapter_title">Переклад розділу</string>
+    <string name="panelix_chapter_notice">Використовуються лише готові сторінки та завантажені мовні моделі. Недоступні сторінки позначаються, а не завантажуються. Переглядай пакети до 50 сторінок; під час продовження попередній текст видаляється.</string>
+    <string name="panelix_chapter_total">Сторінок: %1$d</string>
+    <string name="panelix_chapter_progress">Пакет: опрацьовано %1$d / %2$d</string>
+    <string name="panelix_chapter_failed">Не вдалося перекласти</string>
+    <string name="panelix_chapter_oversized">Сторінка %1$d перевищує обмеження тексту. Спробуй ручний переклад.</string>
+    <string name="panelix_chapter_finished">Усі пакети переглянуто; окремо перевір пропущені сторінки та помилки.</string>
+    <string name="panelix_chapter_next_notice">Переглянь або скопіюй текст перед продовженням.</string>
+    <string name="panelix_chapter_translated">Перекладено</string>
+    <string name="panelix_chapter_unavailable">Сторінка недоступна</string>
+    <string name="panelix_chapter_limit">Досягнуто ліміту тексту; продовження з цієї сторінки</string>
+    <string name="panelix_chapter_page_status">Сторінка %1$d: %2$s</string>
+    <string name="panelix_chapter_start">Почати</string>
+    <string name="panelix_chapter_next">Наступний пакет</string>
+    <string name="panelix_chapter_open">Перекласти розділ</string>
+    <string name="panelix_chapter_summary">Розділ: опрацьовано %1$d / %2$d сторінок</string>
+    <string name="panelix_chapter_summary_counts">Перекладено: %1$d · Без тексту: %2$d · Недоступно: %3$d · Помилки: %4$d</string>
+</resources>

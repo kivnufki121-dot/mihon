@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -75,6 +76,7 @@ import eu.kanade.presentation.reader.DisplayRefreshHost
 import eu.kanade.presentation.reader.OrientationSelectDialog
 import eu.kanade.presentation.reader.PanelixAutoTranslationControls
 import eu.kanade.presentation.reader.PanelixAutoTranslationPanel
+import eu.kanade.presentation.reader.PanelixChapterDialog
 import eu.kanade.presentation.reader.PanelixSourceLanguage
 import eu.kanade.presentation.reader.ReaderContentOverlay
 import eu.kanade.presentation.reader.ReaderNavigationOverlay
@@ -136,6 +138,7 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.presentation.core.util.collectAsState
+import androidx.compose.ui.res.stringResource as androidStringResource
 import kotlin.time.Duration.Companion.seconds
 
 class ReaderActivity : BaseActivity() {
@@ -214,6 +217,8 @@ class ReaderActivity : BaseActivity() {
 
         setComposeContent {
             val state by viewModel.state.collectAsState()
+            val chapter = state.currentChapter
+            var panelixChapterOpen by remember(chapter) { mutableStateOf(false) }
             val sourceId = state.manga?.source
             val translationIncognito by remember(sourceId) {
                 viewModel.panelixTranslationIncognito(sourceId)
@@ -225,6 +230,14 @@ class ReaderActivity : BaseActivity() {
             var panelixAutoTarget by remember { mutableStateOf("ru") }
             LaunchedEffect(translationIncognito) {
                 if (translationIncognito) panelixAutoEnabled = false
+            }
+            LaunchedEffect(translationIncognito, lifecycleState, chapter, state.dialog, state.isLoadingAdjacentChapter) {
+                if (
+                    translationIncognito || !lifecycleState.isAtLeast(Lifecycle.State.RESUMED) ||
+                    chapter == null || state.dialog != null || state.isLoadingAdjacentChapter
+                ) {
+                    panelixChapterOpen = false
+                }
             }
             val general by settingsViewModel.general.collectAsState()
             val showPageNumber by readerPreferences.showPageNumber.collectAsState()
@@ -325,11 +338,18 @@ class ReaderActivity : BaseActivity() {
                             onSource = { panelixAutoSource = it },
                             onTarget = { panelixAutoTarget = it },
                         )
+                        TextButton(
+                            enabled = !translationIncognito && chapter?.pages?.isNotEmpty() == true &&
+                                state.dialog == null && !state.isLoadingAdjacentChapter,
+                            onClick = { panelixChapterOpen = true },
+                        ) {
+                            Text(androidStringResource(R.string.panelix_chapter_open))
+                        }
                     },
                 )
                 if (
                     panelixAutoEnabled && !translationIncognito && !state.menuVisible && state.dialog == null &&
-                    !state.isLoadingAdjacentChapter && !isAutoScrolling &&
+                    !state.isLoadingAdjacentChapter && !isAutoScrolling && !panelixChapterOpen &&
                     lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
                 ) {
                     PanelixAutoTranslationPanel(
@@ -342,6 +362,26 @@ class ReaderActivity : BaseActivity() {
                             .navigationBarsPadding()
                             .padding(bottom = 26.dp),
                     )
+                }
+            }
+
+            if (
+                panelixChapterOpen && !translationIncognito && chapter != null && state.dialog == null &&
+                !state.isLoadingAdjacentChapter && lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+            ) {
+                val chapterState by chapter.stateFlow.collectAsState()
+                val pages = (chapterState as? ReaderChapter.State.Loaded)?.pages
+                if (!pages.isNullOrEmpty()) {
+                    key(chapter, pages) {
+                        PanelixChapterDialog(
+                            pages = pages,
+                            initialSource = panelixAutoSource,
+                            initialTarget = panelixAutoTarget,
+                            onDismiss = { panelixChapterOpen = false },
+                        )
+                    }
+                } else {
+                    LaunchedEffect(Unit) { panelixChapterOpen = false }
                 }
             }
 

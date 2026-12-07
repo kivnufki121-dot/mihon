@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_chapter_title">Translate chapter</string>
+    <string name="panelix_chapter_notice">Only ready pages and downloaded language models are used. Missing pages are reported, not downloaded. Review one batch of up to 50 pages at a time; continuing discards the previous text.</string>
+    <string name="panelix_chapter_total">Pages: %1$d</string>
+    <string name="panelix_chapter_progress">Batch: %1$d / %2$d pages attempted</string>
+    <string name="panelix_chapter_failed">Could not translate</string>
+    <string name="panelix_chapter_oversized">Page %1$d exceeds the text limit. Try manual translation.</string>
+    <string name="panelix_chapter_finished">All ranges reviewed; check skipped or failed pages separately.</string>
+    <string name="panelix_chapter_next_notice">Review or copy the text before continuing.</string>
+    <string name="panelix_chapter_translated">Translated</string>
+    <string name="panelix_chapter_unavailable">Page unavailable</string>
+    <string name="panelix_chapter_limit">Text limit reached; continue from this page</string>
+    <string name="panelix_chapter_page_status">Page %1$d: %2$s</string>
+    <string name="panelix_chapter_start">Start</string>
+    <string name="panelix_chapter_next">Next batch</string>
+    <string name="panelix_chapter_open">Translate chapter</string>
+    <string name="panelix_chapter_summary">Chapter: %1$d / %2$d pages processed</string>
+    <string name="panelix_chapter_summary_counts">Translated: %1$d · Empty: %2$d · Unavailable: %3$d · Failed: %4$d</string>
+</resources>
