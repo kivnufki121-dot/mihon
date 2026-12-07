@@ -40,7 +40,10 @@ internal suspend fun panelixTranslateChapterBatch(
             when {
                 text == null -> PanelixChapterPageResult(index, PanelixChapterStatus.UNAVAILABLE)
                 text.isBlank() -> PanelixChapterPageResult(index, PanelixChapterStatus.EMPTY)
-                text.length > maxCharacters - retained -> PanelixChapterPageResult(index, PanelixChapterStatus.LIMIT_REACHED)
+                text.length > maxCharacters - retained -> PanelixChapterPageResult(
+                    index,
+                    PanelixChapterStatus.LIMIT_REACHED,
+                )
                 else -> {
                     retained += text.length
                     PanelixChapterPageResult(index, PanelixChapterStatus.TRANSLATED, text)

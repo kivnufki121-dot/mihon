@@ -95,7 +95,13 @@ class PanelixChapterBatchTest {
                     .exceptionOrNull() is IllegalArgumentException,
             )
         }
-        val exact = panelixTranslateChapterBatch(listOf(1, 3, 5), 3) { if (it == 1) "abc" else if (it == 3) " " else "x" }
+        val exact = panelixTranslateChapterBatch(listOf(1, 3, 5), 3) {
+            when (it) {
+                1 -> "abc"
+                3 -> " "
+                else -> "x"
+            }
+        }
         check(exact.retainedCharacters == 3 && exact.pages.map { it.status } == listOf(status[0], status[1], status[4]))
     }
 }

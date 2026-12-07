@@ -138,8 +138,8 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.presentation.core.util.collectAsState
-import androidx.compose.ui.res.stringResource as androidStringResource
 import kotlin.time.Duration.Companion.seconds
+import androidx.compose.ui.res.stringResource as androidStringResource
 
 class ReaderActivity : BaseActivity() {
 
@@ -231,7 +231,13 @@ class ReaderActivity : BaseActivity() {
             LaunchedEffect(translationIncognito) {
                 if (translationIncognito) panelixAutoEnabled = false
             }
-            LaunchedEffect(translationIncognito, lifecycleState, chapter, state.dialog, state.isLoadingAdjacentChapter) {
+            LaunchedEffect(
+                translationIncognito,
+                lifecycleState,
+                chapter,
+                state.dialog,
+                state.isLoadingAdjacentChapter,
+            ) {
                 if (
                     translationIncognito || !lifecycleState.isAtLeast(Lifecycle.State.RESUMED) ||
                     chapter == null || state.dialog != null || state.isLoadingAdjacentChapter
