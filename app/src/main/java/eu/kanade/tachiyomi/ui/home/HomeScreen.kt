@@ -24,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,6 +69,15 @@ sealed interface TopLevelRoute : NavKey {
 
     @Composable
     fun options(isSelected: Boolean): TabOptions
+
+    @Serializable
+    data object PanelixHome : TopLevelRoute {
+        @Composable
+        override fun options(isSelected: Boolean): TabOptions = TabOptions(
+            title = androidx.compose.ui.res.stringResource(R.string.panelix_home),
+            icon = painterResource(R.drawable.ic_panelix_home),
+        )
+    }
 
     @Serializable
     data object Library : TopLevelRoute {
@@ -134,7 +144,7 @@ sealed interface TopLevelRoute : NavKey {
 
 @Composable
 fun HomeScreen() {
-    val tabNavigator = rememberNavigator(TopLevelRoute.Library)
+    val tabNavigator = rememberNavigator(TopLevelRoute.PanelixHome)
     val navigator = LocalNavigator.current
     val resultEventBus = LocalResultEventBus.current
     val tabletUi = isTabletUi()
@@ -182,6 +192,15 @@ fun HomeScreen() {
             popTransitionSpec = { spec },
             predictivePopTransitionSpec = { spec },
             entryProvider = entryProvider {
+                entry<TopLevelRoute.PanelixHome> {
+                    PanelixHomeTab(
+                        onBrowse = { tabNavigator.replaceAll(TopLevelRoute.Browse) },
+                        onLibrary = { tabNavigator.replaceAll(TopLevelRoute.Library) },
+                        onHistory = { tabNavigator.replaceAll(TopLevelRoute.History) },
+                        onUpdates = { tabNavigator.replaceAll(TopLevelRoute.Updates) },
+                    )
+                }
+
                 entry<TopLevelRoute.Library> {
                     LibraryTab()
                 }
@@ -347,6 +366,7 @@ private val spec = materialFadeThroughIn(
 ) togetherWith materialFadeThroughOut(durationMillis = TabFadeDuration)
 
 private val TABS: List<TopLevelRoute> = listOf(
+    TopLevelRoute.PanelixHome,
     TopLevelRoute.Library,
     TopLevelRoute.Updates,
     TopLevelRoute.History,

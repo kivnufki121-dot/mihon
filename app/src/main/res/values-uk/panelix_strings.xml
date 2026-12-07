@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_home">Головна</string>
+    <string name="panelix_search">Пошук</string>
+    <string name="panelix_continue">Продовжити читання</string>
+    <string name="panelix_welcome">Твій світ коміксів</string>
+    <string name="panelix_welcome_body">Додай комікс із джерел або відкрий бібліотеку, щоб почати читання.</string>
+    <string name="panelix_catalog">Каталог</string>
+    <string name="panelix_library">Бібліотека</string>
+    <string name="panelix_chapter">Розділ %1$s</string>
+    <string name="panelix_updates">Оновлення</string>
+    <string name="panelix_downloads">Завантаження</string>
+    <string name="panelix_history">Історія</string>
+    <string name="panelix_see_all">Усі</string>
+    <string name="panelix_no_chapter">Немає наступного розділу</string>
+    <string name="panelix_load_error">Не вдалося завантажити дані</string>
+</resources>

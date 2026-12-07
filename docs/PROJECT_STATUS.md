@@ -21,3 +21,10 @@ Independent modification of Mihon under Apache-2.0. Upstream baseline: 3ba8b8d80
 6. Security, regression and release testing.
 
 Do not publish stable releases or claim successful tests without evidence. No ads or hidden telemetry. No third-party image uploads without consent. Keep secrets out of Git and APK.
+
+## 0.2.0 alpha
+- Foundation build #2 succeeded; owner reported install, launch, logo and Russian UI pass (4/13). Other checks are unverified or not passed; no specific defects supplied.
+- Added dedicated home route, recent-reading hero and carousel, library carousel with read counts, shortcuts to search/catalog/history/updates/downloads, English/Russian/Ukrainian labels and cinematic default theme.
+- Existing five destinations preserved alongside the new Home tab (six total, pending final navigation redesign).
+- No fabricated recommendations or external cover sources; history hidden on home in global incognito mode.
+- 0.2 build and on-device checks pending. Debug runner signing is ephemeral; back up data before any reinstall. Release signing still pending.

@@ -2,14 +2,14 @@ name: PANELIX Preview
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main]
+    branches: [main, 'feature/panelix-foundation']
     paths:
       - 'app/**'
       - 'gradle/**'
       - 'i18n/**'
       - '.github/workflows/panelix-preview.yml'
   push:
-    branches: ['feature/panelix-foundation', main]
+    branches: ['feature/panelix-foundation', 'feature/panelix-0.2', main]
 permissions:
   contents: read
 concurrency:
