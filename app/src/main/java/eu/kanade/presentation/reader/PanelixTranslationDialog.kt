@@ -88,14 +88,25 @@ internal fun PanelixTranslationDialog(
                     CircularProgressIndicator()
                     Text(stringResource(R.string.panelix_translate_loading))
                 }
-                if (failed) Text(stringResource(R.string.panelix_translate_error), color = MaterialTheme.colorScheme.error)
+                if (failed) {
+                    Text(
+                        stringResource(R.string.panelix_translate_error),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 result?.let { output ->
                     if (output.original.isBlank()) {
                         Text(stringResource(R.string.panelix_translate_empty))
                     } else {
-                        Text(stringResource(R.string.panelix_translate_result), style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            stringResource(R.string.panelix_translate_result),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
                         SelectionContainer { Text(output.translated, modifier = Modifier.fillMaxWidth()) }
-                        Text(stringResource(R.string.panelix_translate_original), style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            stringResource(R.string.panelix_translate_original),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
                         SelectionContainer { Text(output.original, modifier = Modifier.fillMaxWidth()) }
                     }
                 }

@@ -130,7 +130,10 @@ fun PanelixHomeTab(
                         .clip(MaterialTheme.shapes.extraLarge)
                         .background(
                             Brush.verticalGradient(
-                                listOf(MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.surfaceContainerLow),
+                                listOf(
+                                    MaterialTheme.colorScheme.surfaceContainerHighest,
+                                    MaterialTheme.colorScheme.surfaceContainerLow,
+                                )
                             ),
                         )
                         .padding(20.dp),
@@ -144,7 +147,12 @@ fun PanelixHomeTab(
                             contentDescription = featured.title,
                             onClick = { navigator.push(MangaRoute(featured.mangaId)) },
                         )
-                        Text(featured.title, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            featured.title,
+                            style = MaterialTheme.typography.headlineSmall,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                         Button(onClick = { resume(featured) }, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.panelix_continue))
                         }
@@ -175,10 +183,18 @@ fun PanelixHomeTab(
                                     contentDescription = entry.title,
                                     onClick = { resume(entry) },
                                 )
-                                Text(entry.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    entry.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                                 if (entry.chapterNumber >= 0) {
                                     Text(
-                                        stringResource(R.string.panelix_chapter, formatChapterNumber(entry.chapterNumber)),
+                                        stringResource(
+                                            R.string.panelix_chapter,
+                                            formatChapterNumber(entry.chapterNumber),
+                                        ),
                                         style = MaterialTheme.typography.bodySmall,
                                     )
                                 }
@@ -208,7 +224,12 @@ fun PanelixHomeTab(
                                         modifier = Modifier.fillMaxWidth(),
                                     )
                                 }
-                                Text(entry.manga.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    entry.manga.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             }
                         }
                     }
@@ -222,7 +243,10 @@ fun PanelixHomeTab(
                     OutlinedButton(onClick = onUpdates, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.panelix_updates))
                     }
-                    OutlinedButton(onClick = { navigator.push(DownloadQueueRoute) }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = { navigator.push(DownloadQueueRoute) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
                         Text(stringResource(R.string.panelix_downloads))
                     }
                     OutlinedButton(onClick = onHistory, modifier = Modifier.fillMaxWidth()) {
