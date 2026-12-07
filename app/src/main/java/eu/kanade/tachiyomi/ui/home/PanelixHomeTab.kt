@@ -133,7 +133,7 @@ fun PanelixHomeTab(
                                 listOf(
                                     MaterialTheme.colorScheme.surfaceContainerHighest,
                                     MaterialTheme.colorScheme.surfaceContainerLow,
-                                )
+                                ),
                             ),
                         )
                         .padding(20.dp),
@@ -220,7 +220,9 @@ fun PanelixHomeTab(
                                 )
                                 if (entry.totalChapters > 0) {
                                     LinearProgressIndicator(
-                                        progress = { (entry.readCount.toFloat() / entry.totalChapters).coerceIn(0f, 1f) },
+                                        progress = {
+                                            (entry.readCount.toFloat() / entry.totalChapters).coerceIn(0f, 1f)
+                                        },
                                         modifier = Modifier.fillMaxWidth(),
                                     )
                                 }

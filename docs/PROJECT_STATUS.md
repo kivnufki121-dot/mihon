@@ -43,3 +43,5 @@ Do not publish stable releases or claim successful tests without evidence. No ad
 - Dependency Review returned HTTP 403. Moved review into a separate failing security job, preserving failure visibility and allowing compilation independently. Repository dependency graph/settings or access must be checked by owner; do not merge until review succeeds or equivalent audited security check is established.
 - 0.4 preview CI #7 succeeded: unit tests, migrations, debug compilation and APK artifact 16073806199 (123923795 bytes). Device verification remains pending.
 - Build & Test PR job failed Spotless format check; applied nine targeted formatting-only edits from the visible error log and repair candidate. Full Spotless recheck pending; log was truncated. Dependency Review 403 remains unresolved.
+
+- Preview CI #8 succeeded: tests, migrations, debug APK artifact 16074736670 (123923665 bytes). PR CI #5 identified two remaining Spotless violations in PanelixHomeTab.kt; applied the exact trailing comma and multiline lambda corrections from its log. Recheck pending. No changes to application logic. Dependency Review 403 and device validation remain unresolved.
