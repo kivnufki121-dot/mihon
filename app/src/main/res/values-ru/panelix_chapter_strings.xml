@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_chapter_title">Перевод главы</string>
+    <string name="panelix_chapter_notice">Используются только готовые страницы и загруженные языковые модели. Недоступные страницы отмечаются, а не скачиваются. Просматривай пакеты до 50 страниц; при продолжении предыдущий текст удаляется.</string>
+    <string name="panelix_chapter_total">Страниц: %1$d</string>
+    <string name="panelix_chapter_progress">Пакет: обработано %1$d / %2$d</string>
+    <string name="panelix_chapter_failed">Не удалось перевести</string>
+    <string name="panelix_chapter_oversized">Страница %1$d превышает ограничение текста. Попробуй ручной перевод.</string>
+    <string name="panelix_chapter_finished">Все пакеты просмотрены; отдельно проверь пропущенные страницы и ошибки.</string>
+    <string name="panelix_chapter_next_notice">Просмотри или скопируй текст перед продолжением.</string>
+    <string name="panelix_chapter_translated">Переведено</string>
+    <string name="panelix_chapter_unavailable">Страница недоступна</string>
+    <string name="panelix_chapter_limit">Достигнут лимит текста; продолжение с этой страницы</string>
+    <string name="panelix_chapter_page_status">Страница %1$d: %2$s</string>
+    <string name="panelix_chapter_start">Начать</string>
+    <string name="panelix_chapter_next">Следующий пакет</string>
+    <string name="panelix_chapter_open">Перевести главу</string>
+    <string name="panelix_chapter_summary">Глава: обработано %1$d / %2$d страниц</string>
+    <string name="panelix_chapter_summary_counts">Переведено: %1$d · Без текста: %2$d · Недоступно: %3$d · Ошибки: %4$d</string>
+</resources>

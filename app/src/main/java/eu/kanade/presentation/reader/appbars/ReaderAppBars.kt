@@ -82,6 +82,7 @@ fun ReaderAppBars(
     cropEnabled: Boolean,
     onClickCropBorder: () -> Unit,
     onClickSettings: () -> Unit,
+    panelixAutoControls: @Composable () -> Unit = {},
 ) {
     val backgroundColor = MaterialTheme.colorScheme
         .surfaceColorAtElevation(3.dp)
@@ -206,6 +207,7 @@ fun ReaderAppBars(
                         .background(backgroundColor)
                         .padding(horizontal = 16.dp, vertical = 4.dp),
                 )
+                panelixAutoControls()
                 ReaderBottomBar(
                     modifier = Modifier
                         .fillMaxWidth()

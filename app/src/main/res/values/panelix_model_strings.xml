@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_models_title">Language models</string>
+    <string name="panelix_models_notice">Download over Wi-Fi. Models are shared by local translations and remain installed after closing the dialog, including in incognito. Deleting a model may require downloading it again.</string>
+    <string name="panelix_models_busy">Working…</string>
+    <string name="panelix_models_failed">Could not verify or change models. Refresh and try again.</string>
+    <string name="panelix_models_installed">Downloaded</string>
+    <string name="panelix_models_missing">Not downloaded</string>
+    <string name="panelix_models_unknown">Unknown</string>
+    <string name="panelix_models_delete">Delete</string>
+    <string name="panelix_models_download">Download</string>
+    <string name="panelix_models_refresh">Refresh</string>
+    <string name="panelix_models_back">Back</string>
+    <string name="panelix_models_builtin">Built in</string>
+</resources>

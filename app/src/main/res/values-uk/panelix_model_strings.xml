@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panelix_models_title">Мовні моделі</string>
+    <string name="panelix_models_notice">Завантаження через Wi-Fi. Моделі спільні для локальних перекладів і залишаються на пристрої після закриття діалогу, зокрема в режимі інкогніто. Після видалення моделі може знадобитися повторне завантаження.</string>
+    <string name="panelix_models_busy">Виконується…</string>
+    <string name="panelix_models_failed">Не вдалося перевірити або змінити моделі. Онови список і спробуй знову.</string>
+    <string name="panelix_models_installed">Завантажена</string>
+    <string name="panelix_models_missing">Не завантажена</string>
+    <string name="panelix_models_unknown">Невідомо</string>
+    <string name="panelix_models_delete">Видалити</string>
+    <string name="panelix_models_download">Завантажити</string>
+    <string name="panelix_models_refresh">Оновити</string>
+    <string name="panelix_models_back">Назад</string>
+    <string name="panelix_models_builtin">Вбудована</string>
+</resources>

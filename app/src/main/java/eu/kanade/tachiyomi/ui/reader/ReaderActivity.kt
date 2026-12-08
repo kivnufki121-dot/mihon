@@ -24,11 +24,13 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -64,6 +66,7 @@ import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -71,6 +74,10 @@ import dev.zacsweers.metro.Inject
 import eu.kanade.domain.base.BasePreferences
 import eu.kanade.presentation.reader.DisplayRefreshHost
 import eu.kanade.presentation.reader.OrientationSelectDialog
+import eu.kanade.presentation.reader.PanelixAutoTranslationControls
+import eu.kanade.presentation.reader.PanelixAutoTranslationPanel
+import eu.kanade.presentation.reader.PanelixChapterDialog
+import eu.kanade.presentation.reader.PanelixSourceLanguage
 import eu.kanade.presentation.reader.ReaderContentOverlay
 import eu.kanade.presentation.reader.ReaderNavigationOverlay
 import eu.kanade.presentation.reader.ReaderNavigationOverlayState
@@ -83,12 +90,14 @@ import eu.kanade.presentation.reader.settings.ReaderSettingsDialog
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.data.notification.Notifications
+import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.AddToLibraryFirst
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Error
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Success
+import eu.kanade.tachiyomi.ui.reader.model.InsertPage
 import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
@@ -130,6 +139,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.presentation.core.util.collectAsState
 import kotlin.time.Duration.Companion.seconds
+import androidx.compose.ui.res.stringResource as androidStringResource
 
 class ReaderActivity : BaseActivity() {
 
@@ -168,6 +178,7 @@ class ReaderActivity : BaseActivity() {
      * Viewer used to display the pages (pager, webtoon, ...).
      */
     private val viewerFlow = MutableStateFlow<Viewer?>(null)
+    private val panelixPageFlow = MutableStateFlow<ReaderPage?>(null)
     private val viewer: Viewer? inline get() = viewerFlow.value
 
     var isScrollingThroughPages = false
@@ -206,6 +217,34 @@ class ReaderActivity : BaseActivity() {
 
         setComposeContent {
             val state by viewModel.state.collectAsState()
+            val chapter = state.currentChapter
+            var panelixChapterOpen by remember(chapter) { mutableStateOf(false) }
+            val sourceId = state.manga?.source
+            val translationIncognito by remember(sourceId) {
+                viewModel.panelixTranslationIncognito(sourceId)
+            }.collectAsState(initial = true)
+            val activePage by panelixPageFlow.collectAsState()
+            val lifecycleState by lifecycle.currentStateFlow.collectAsState()
+            var panelixAutoEnabled by remember { mutableStateOf(false) }
+            var panelixAutoSource by remember { mutableStateOf(PanelixSourceLanguage.JAPANESE) }
+            var panelixAutoTarget by remember { mutableStateOf("ru") }
+            LaunchedEffect(translationIncognito) {
+                if (translationIncognito) panelixAutoEnabled = false
+            }
+            LaunchedEffect(
+                translationIncognito,
+                lifecycleState,
+                chapter,
+                state.dialog,
+                state.isLoadingAdjacentChapter,
+            ) {
+                if (
+                    translationIncognito || !lifecycleState.isAtLeast(Lifecycle.State.RESUMED) ||
+                    chapter == null || state.dialog != null || state.isLoadingAdjacentChapter
+                ) {
+                    panelixChapterOpen = false
+                }
+            }
             val general by settingsViewModel.general.collectAsState()
             val showPageNumber by readerPreferences.showPageNumber.collectAsState()
             val flashOnPageChange by readerPreferences.flashOnPageChange.collectAsState()
@@ -293,7 +332,63 @@ class ReaderActivity : BaseActivity() {
 
                 ReaderNavigationOverlay(state = navigationOverlayState)
 
-                AppBars(state = state)
+                AppBars(
+                    state = state,
+                    panelixAutoControls = {
+                        PanelixAutoTranslationControls(
+                            enabled = panelixAutoEnabled,
+                            incognito = translationIncognito,
+                            source = panelixAutoSource,
+                            target = panelixAutoTarget,
+                            onToggle = { panelixAutoEnabled = !panelixAutoEnabled },
+                            onSource = { panelixAutoSource = it },
+                            onTarget = { panelixAutoTarget = it },
+                        )
+                        TextButton(
+                            enabled = !translationIncognito && chapter?.pages?.isNotEmpty() == true &&
+                                state.dialog == null && !state.isLoadingAdjacentChapter,
+                            onClick = { panelixChapterOpen = true },
+                        ) {
+                            Text(androidStringResource(R.string.panelix_chapter_open))
+                        }
+                    },
+                )
+                if (
+                    panelixAutoEnabled && !translationIncognito && !state.menuVisible && state.dialog == null &&
+                    !state.isLoadingAdjacentChapter && !isAutoScrolling && !panelixChapterOpen &&
+                    lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+                ) {
+                    PanelixAutoTranslationPanel(
+                        page = activePage,
+                        source = panelixAutoSource,
+                        target = panelixAutoTarget,
+                        onStop = { panelixAutoEnabled = false },
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .padding(bottom = 26.dp),
+                    )
+                }
+            }
+
+            if (
+                panelixChapterOpen && !translationIncognito && chapter != null && state.dialog == null &&
+                !state.isLoadingAdjacentChapter && lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+            ) {
+                val chapterState by chapter.stateFlow.collectAsState()
+                val pages = (chapterState as? ReaderChapter.State.Loaded)?.pages
+                if (!pages.isNullOrEmpty()) {
+                    key(chapter, pages) {
+                        PanelixChapterDialog(
+                            pages = pages,
+                            initialSource = panelixAutoSource,
+                            initialTarget = panelixAutoTarget,
+                            onDismiss = { panelixChapterOpen = false },
+                        )
+                    }
+                } else {
+                    LaunchedEffect(Unit) { panelixChapterOpen = false }
+                }
             }
 
             if (state.isLoadingAdjacentChapter) {
@@ -350,6 +445,9 @@ class ReaderActivity : BaseActivity() {
                         onSetAsCover = viewModel::setAsCover,
                         onShare = viewModel::shareImage,
                         onSave = viewModel::saveImage,
+                        translationStream = (state.dialog as? ReaderViewModel.Dialog.PageActions)
+                            ?.page?.takeIf { it.status == Page.State.Ready }?.stream,
+                        translationIncognito = translationIncognito,
                     )
                 }
                 null -> {}
@@ -652,7 +750,10 @@ class ReaderActivity : BaseActivity() {
     }
 
     @Composable
-    fun AppBars(state: ReaderViewModel.State) {
+    fun AppBars(
+        state: ReaderViewModel.State,
+        panelixAutoControls: @Composable () -> Unit = {},
+    ) {
         val isHttpSource = state.source is HttpSource
         val readingMode = ReadingMode.fromPreference(viewModel.getMangaReadingMode())
 
@@ -728,6 +829,7 @@ class ReaderActivity : BaseActivity() {
                 menuToggleToast = toast(if (enabled) MR.strings.on else MR.strings.off)
             },
             onClickSettings = viewModel::openSettingsDialog,
+            panelixAutoControls = panelixAutoControls,
         )
     }
 
@@ -758,6 +860,7 @@ class ReaderActivity : BaseActivity() {
 
         // Destroy previous viewer if there was one
         prevViewer?.destroy()
+        panelixPageFlow.value = null
         viewerFlow.value = newViewer
 
         if (readerPreferences.showReadingMode.get()) {
@@ -882,6 +985,7 @@ class ReaderActivity : BaseActivity() {
      * bottom menu and delegates the change to the presenter.
      */
     fun onPageSelected(page: ReaderPage) {
+        panelixPageFlow.value = page.takeUnless { it is InsertPage }
         viewModel.onPageSelected(page)
     }
 

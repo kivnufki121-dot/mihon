@@ -37,8 +37,8 @@ android {
     defaultConfig {
         applicationId = "app.panelix.reader"
 
-        versionCode = 3
-        versionName = "0.3.0-alpha"
+        versionCode = 4
+        versionName = "0.4.0-alpha"
 
         buildConfigField("boolean", "TELEMETRY_INCLUDED", "${Config.includeTelemetry}")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
@@ -220,6 +220,13 @@ dependencies {
     implementation(projects.presentationCore)
     implementation(projects.presentationWidget)
     implementation(projects.telemetry)
+
+    // On-device page OCR and translation
+    implementation(libs.mlkit.text.latin)
+    implementation(libs.mlkit.text.japanese)
+    implementation(libs.mlkit.text.korean)
+    implementation(libs.mlkit.text.chinese)
+    implementation(libs.mlkit.translate)
 
     // Compose
     implementation(libs.androidx.activity.compose)
